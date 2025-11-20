@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presupuesto - TechNova</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- CABECERA FIJA -->
+    <header class="header-fijo">
+        <div class="container">
+            <a href="index.html" class="logo"><img src="img/logo.png" alt="TechNova" height="50"></a>
+            <nav class="menu">
+                <a href="index.html">Inicio</a>
+                <a href="galeria.html">Galería</a>
+                <a href="presupuesto.html" class="active">Presupuesto</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="container" style="padding: 120px 20px 80px;">
+            <h1 style="text-align:center; margin-bottom:50px;">Solicita tu Presupuesto</h1>
+
+            <form id="formPresupuesto" novalidate>
+
+                <!-- DATOS DE CONTACTO -->
+                <fieldset>
+                    <legend>Datos de Contacto</legend>
+                    
+                    <label>Nombre (máx. 15 letras) <br>
+                        <input type="text" name="nombre" maxlength="15" required>
+                    </label>
+                    
+                    <label>Apellidos (máx. 40 letras) <br>
+                        <input type="text" name="apellidos" maxlength="40" required>
+                    </label>
+                    
+                    <label>Teléfono (9 dígitos) <br>
+                        <input type="tel" name="telefono" maxlength="9" required>
+                    </label>
+                    
+                    <label>Email <br>
+                        <input type="email" name="email" required>
+                    </label>
+                </fieldset>
+
+                <!-- OPCIONES DE PRESUPUESTO -->
+                <fieldset>
+                    <legend>Opciones del Proyecto</legend>
+
+                    <label>Producto <br>
+                        <select name="producto" required>
+                            <option value="">– Elige una opción –</option>
+                            <option value="2500">Web Básica – 2.500 €</option>
+                            <option value="5500">Tienda Online – 5.500 €</option>
+                            <option value="12000">Plataforma a Medida – 7.000 €</option>
+                        </select>
+                    </label>
+
+                    <label>Plazo de entrega (meses) <br>
+                        <input type="number" name="plazo" min="1" max="24" value="6">
+                        <small style="display:block; margin-top:5px;">
+                            • ≤ 3 meses → +20% urgencia<br>
+                            • 4-6 meses → precio normal<br>
+                            • ≥ 7 meses → -10% descuento
+                        </small>
+                    </label>
+
+                    <p style="margin:25px 0 10px; font-weight:bold;">Extras (opcional):</p>
+                    
+                    <label><input type="checkbox" value="800"  data-extra> Posicionamiento SEO básico (+200 €)</label>
+                    <label><input type="checkbox" value="1500" data-extra> SEO avanzado + Google Ads (+600 €)</label>
+                    <label><input type="checkbox" value="1200" data-extra> Mantenimiento anual (+100 €)</label>
+                    <label><input type="checkbox" value="600"  data-extra> Diseño gráfico personalizado (800 €)</label>
+                    <label><input type="checkbox" value="2000" data-extra> App móvil nativa (+2.000 €)</label>
+                </fieldset>
+
+                <div class="resultado">
+                    Presupuesto total: <strong><span id="total">0.00</span> €</strong>
+                </div>
+
+                <label style="display:block; margin:30px 0;">
+                    <input type="checkbox" name="condiciones" required>
+                    Acepto la <a href="#" style="color:#00d4ff;">política de privacidad</a>
+                </label>
+
+                <div style="text-align:center;">
+                    <button type="submit">Enviar Presupuesto</button>
+                    <button type="reset">Limpiar formulario</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="redes">
+                <a href="#"><img src="assets/iconos/facebook_1.svg" alt="Facebook"></a>
+                <a href="#"><img src="assets/iconos/instagram.svg" alt="Instagram"></a>
+                <a href="#"><img src="assets/iconos/twitter.svg" alt="Twitter"></a>
+                <a href="#"><img src="assets/iconos/linkedin.svg" alt="LinkedIn"></a>
+            </div>
+            <p>Calle Gran Vía 28, 28013 Madrid | Tel: 912 345 678</p>
+            <p><a href="#">Aviso legal</a> | <a href="#">Política de privacidad</a> | © 2025 TechNova</p>
+        </div>
+    </footer>
+
+    <script src="js/presupuesto.js"></script>
+</body>
+</html>

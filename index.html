@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNova - Desarrollo Web y Apps a Medida</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header class="header-fijo">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="img/imag/logo.png" alt="TechNova" height="50">
+            </a>
+            <nav class="menu">
+                <a href="index.html" class="active">Inicio</a>
+                <a href="galeria.html">Galería</a>
+                <a href="presupuesto.html">Presupuesto</a>
+                <a href="contacto.html" >Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main role="main">
+
+       
+        <section id="hero">
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+                <h1>Transformamos Ideas en Realidad Digital</h1>
+                <p>Desarrollo web, tiendas online y aplicaciones móviles a medida. Proyectos que convierten visitantes en clientes.</p>
+                <a href="presupuesto.html" class="btn-principal">Solicitar Presupuesto Gratis</a>
+            </div>
+        </section>
+
+       
+        <section class="container seccion">
+            <h2 class="titulo-seccion">Nuestros Servicios</h2>
+            <div class="grid-servicios">
+                <div class="card">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Desarrollo Web</h3>
+                    <p>Webs corporativas modernas, rápidas y optimizadas para móviles desde 2.500€</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Tiendas Online</h3>
+                    <p>E-commerce completo con pasarela de pago, envíos y stock desde 5.500€</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Apps Móviles</h3>
+                    <p>Aplicaciones nativas iOS y Android con diseño premium desde 12.000€</p>
+                </div>
+            </div>
+        </section>
+
+        
+         <section class="seccion-fondo">
+            <div class="container">
+                <h2 class="titulo-seccion">Últimas Noticias</h2>
+                <div id="lista-noticias" class="grid-noticias"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="redes">
+                <a href="#"><img src="assets/iconos/facebook_1.svg" alt="Facebook"></a>
+                <a href="#"><img src="assets/iconos/instagram.svg" alt="Instagram"></a>
+                <a href="#"><img src="assets/iconos/twitter.svg" alt="Twitter"></a>
+                <a href="#"><img src="assets/iconos/LINKEDIN.svg" alt="LinkedIn"></a>
+            </div>
+            <p>Calle Gran Vía 28, 28013 Madrid | Tel: 912 345 678</p>
+            <p><a href="#">Aviso legal</a> | <a href="#">Política de privacidad</a> | © 2025 TechNova</p>
+        </div>
+    </footer>
+    <script>
+        fetch('js/noticias.json')
+            .then(r => r.json())
+            .then(data => {
+                const cont = document.getElementById('lista-noticias');
+                data.forEach(n => {
+                    cont.innerHTML += `
+                    <di
+                v class="card-noticia">
+                        <img src="img/noticias/${n.id}.jpg" alt="${n.titulo}">
+                        <div class="contenido-noticia">
+                            <h3>${n.titulo}</h3>
+                            <small>${n.fecha}</small>
+                            <p>${n.resumen}</p>
+                        </div>
+                    </div>`;
+                });
+            });
+    </script>
+</body>
+</html>
